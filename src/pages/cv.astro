@@ -1,7 +1,7 @@
 ---
-import { Check, Download, Github, Link, Linkedin, Mail, Phone, Send } from 'lucide-astro';
+import { ArrowUpRight, Check, Download, Github, Link, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { EDUCATION, EXPERIENCE, SITE, SKILLS } from '../data/profile';
+import { EDUCATION, PROJECTS, SITE, SKILLS } from '../data/profile';
 ---
 
 <BaseLayout title="CV" description={`Curriculum Vitae of ${SITE.name} — ${SITE.role}`}>
@@ -11,6 +11,10 @@ import { EDUCATION, EXPERIENCE, SITE, SKILLS } from '../data/profile';
       <p class="mt-1 text-sm text-[var(--text-secondary)]">{SITE.role}</p>
 
       <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--text-muted)]">
+        <span class="inline-flex items-center gap-1.5">
+          <MapPin class="h-3.5 w-3.5" aria-hidden="true" />
+          {SITE.location}
+        </span>
         <a href={`mailto:${SITE.email}`} class="inline-flex items-center gap-1.5 hover:text-[var(--accent)]">
           <Mail class="h-3.5 w-3.5" aria-hidden="true" />
           {SITE.email}
@@ -75,26 +79,63 @@ import { EDUCATION, EXPERIENCE, SITE, SKILLS } from '../data/profile';
     </div>
   </div>
 
-  <!-- Experience -->
+  <!-- Technical Skills -->
+  <section class="mt-8 border-b border-[var(--border-color)] pb-8">
+    <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+      Technical Skills
+    </h2>
+
+    <dl class="space-y-2.5 text-sm">
+      {
+        SKILLS.map((group) => (
+          <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
+            <dt class="w-36 shrink-0 font-medium text-[var(--text-primary)]">{group.category}</dt>
+            <dd class="text-[var(--text-secondary)]">{group.items.join(', ')}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- Projects & Practical Experience -->
   <section class="mt-8 border-b border-[var(--border-color)] pb-8">
     <h2 class="mb-5 text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-      Experience
+      Projects &amp; Practical Experience
     </h2>
 
     <div class="space-y-7">
       {
-        EXPERIENCE.map((item) => (
+        PROJECTS.map((project) => (
           <div>
             <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-sm font-semibold text-[var(--text-primary)]">{item.role}</h3>
-              <span class="font-mono text-xs text-[var(--text-muted)]">{item.period}</span>
+              <h3 class="text-sm font-semibold text-[var(--text-primary)]">
+                {project.name}
+                <span class="font-normal text-[var(--text-secondary)]"> &mdash; {project.tagline}</span>
+              </h3>
+              <div class="flex items-center gap-3 text-xs text-[var(--text-muted)]">
+                {project.blogSlug && (
+                  <a href={`/posts/${project.blogSlug}`} class="hover:text-[var(--accent)]">
+                    Write-up
+                  </a>
+                )}
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-0.5 hover:text-[var(--accent)]"
+                  >
+                    GitHub
+                    <ArrowUpRight class="h-3 w-3" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </div>
-            <p class="mt-0.5 text-xs text-[var(--accent)]">
-              {item.company} <span class="text-[var(--text-muted)]">&middot; {item.location}</span>
+            <p class="mt-1 font-mono text-xs text-[var(--text-muted)]">
+              {project.stack.join(', ')}
             </p>
-            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{item.summary}</p>
             <ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-[var(--text-secondary)]">
-              {item.highlights.map((point) => (
+              {project.highlights.map((point) => (
                 <li>{point}</li>
               ))}
             </ul>
@@ -104,40 +145,18 @@ import { EDUCATION, EXPERIENCE, SITE, SKILLS } from '../data/profile';
     </div>
   </section>
 
-  <!-- Skills -->
-  <section class="mt-8 border-b border-[var(--border-color)] pb-8">
-    <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-      Skills
-    </h2>
-
-    <dl class="space-y-2.5 text-sm">
-      {
-        SKILLS.map((group) => (
-          <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
-            <dt class="w-40 shrink-0 font-medium text-[var(--text-primary)]">{group.category}</dt>
-            <dd class="text-[var(--text-secondary)]">{group.items.join(', ')}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </section>
-
   <!-- Education -->
   <section class="mt-8 border-b border-[var(--border-color)] pb-8">
     <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
       Education
     </h2>
 
-    <div class="space-y-4">
+    <div class="space-y-2">
       {
         EDUCATION.map((edu) => (
           <div>
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-sm font-semibold text-[var(--text-primary)]">{edu.degree}</h3>
-              <span class="font-mono text-xs text-[var(--text-muted)]">{edu.period}</span>
-            </div>
-            <p class="mt-0.5 text-xs text-[var(--text-secondary)]">{edu.institution}</p>
-            {edu.notes && <p class="mt-1.5 text-xs text-[var(--text-muted)]">{edu.notes}</p>}
+            <h3 class="text-sm font-semibold text-[var(--text-primary)]">{edu.institution}</h3>
+            <p class="mt-0.5 text-sm text-[var(--text-secondary)]">{edu.faculty}</p>
           </div>
         ))
       }

@@ -155,7 +155,7 @@ const formatDate = (date: Date) =>
 
     <ul class="divide-y divide-[var(--border-color)] border-t border-b border-[var(--border-color)]">
       {
-        PROJECTS.map((project) => (
+        PROJECTS.filter((project) => project.showOnHome !== false).map((project) => (
           <li class="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-baseline sm:gap-4">
             <div class="min-w-0">
               <span class="text-sm font-medium text-[var(--text-primary)]">{project.name}</span>

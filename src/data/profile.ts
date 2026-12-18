@@ -4,13 +4,7 @@ export const SITE = {
   role: 'Backend (Go, PostgreSQL) & Full-stack (React, TypeScript)',
   shortBio:
     '5+ years of coding experience across team projects, hackathons, and self-built systems',
-  about: [
-    'I am a software engineer focused on backend architecture, relational databases, and pragmatic system design. I enjoy turning messy infrastructure problems into clean, predictable Go services backed by PostgreSQL.',
-    'On the frontend, I build crisp, fast interfaces with React and TypeScript — pairing solid backend engineering with thoughtful product UX.',
-    'This site is my home on the web: a portfolio of what I build, my CV, and a blog where I write about backend engineering, databases, architecture, and lessons learned along the way.',
-  ],
-  location: 'Ukraine (Remote / EU timezone)',
-  availability: 'Open to interesting backend & full-stack roles',
+  location: 'Kyiv, Ukraine',
   siteUrl: 'https://slupx.dev',
   email: 'makariislupskyi@gmail.com',
   phone: '+380 93 057 9272',
@@ -21,7 +15,7 @@ export const SITE = {
   linkedinUrl: 'https://www.linkedin.com/in/makarii-slupskyi-0471a3308',
   languages: [
     { name: 'Ukrainian', level: 'Native' },
-    { name: 'English', level: 'B2+ (Upper-Intermediate)' },
+    { name: 'English', level: 'B2+' },
   ],
 } as const;
 
@@ -32,112 +26,97 @@ export interface SkillGroup {
 
 export const SKILLS: SkillGroup[] = [
   {
-    category: 'Backend',
-    items: ['Go', 'REST APIs', 'gRPC', 'Clean Architecture', 'Webhooks & Queues', 'Concurrency'],
+    category: 'Languages',
+    items: ['Go (Golang)', 'TypeScript', 'JavaScript', 'C++ (OOP, Design Patterns)', 'Bash', 'Python'],
   },
   {
-    category: 'Databases',
-    items: ['PostgreSQL', 'Schema Design', 'Query Optimization', 'Partitioning', 'LISTEN/NOTIFY', 'Redis'],
+    category: 'Data Stores',
+    items: ['PostgreSQL (Pub/Sub, pgRouting)', 'Redis', 'MongoDB'],
   },
   {
-    category: 'Frontend',
-    items: ['TypeScript', 'React', 'Tailwind CSS', 'Astro', 'HTML / CSS'],
+    category: 'Frontend & Web',
+    items: ['React', 'Next.js', 'React Native', 'HTML/CSS', 'REST API', 'WebSockets', 'JWT', 'OAuth2'],
   },
   {
-    category: 'Infrastructure & Tooling',
-    items: ['Docker', 'Docker Compose', 'Linux', 'Git', 'CI/CD', 'Grafana & Prometheus'],
+    category: 'DevOps & CI/CD',
+    items: [
+      'Linux',
+      'Docker',
+      'Docker Compose',
+      'Nginx',
+      'GitHub Actions',
+      'Prometheus',
+      'Grafana',
+      'Hetzner VPS',
+      'Git',
+    ],
   },
 ];
 
 export interface Project {
   name: string;
   tagline: string;
-  description: string;
   stack: string[];
+  highlights: string[];
   githubUrl?: string;
-  liveUrl?: string;
   blogSlug?: string;
-  year: string;
+  showOnHome?: boolean;
 }
 
 export const PROJECTS: Project[] = [
   {
     name: 'hux',
-    tagline: 'Self-hosted webhook broker in Go + PostgreSQL',
-    description:
-      'A lightweight, single-binary webhook broker with an embedded React UI. Uses PostgreSQL LISTEN/NOTIFY, FOR UPDATE SKIP LOCKED, and daily range partitions instead of an external message broker.',
+    tagline: 'Self-hosted webhook broker in Go & PostgreSQL',
     stack: ['Go', 'PostgreSQL', 'React', 'TypeScript', 'Docker'],
+    highlights: [
+      'Built a single-binary webhook broker with an embedded React UI and PostgreSQL as its only dependency.',
+      'Implemented reliable job queuing inside Postgres using LISTEN/NOTIFY and FOR UPDATE SKIP LOCKED with exponential backoff and a Dead Letter Queue.',
+      'Managed attempt log retention via automated daily PostgreSQL range partitions for O(1) cleanup without table bloat.',
+    ],
     githubUrl: 'https://github.com/slupx/hux',
     blogSlug: 'building-hux-webhook-broker',
-    year: '2026',
   },
   {
-    name: 'skematic',
-    tagline: 'Visual diagramming & architecture workspace',
-    description:
-      'A clean web app for creating and sharing technical diagrams and system schemas. Built with a focus on minimalist UX, fast interactions, and project organization.',
-    stack: ['TypeScript', 'React', 'Go', 'PostgreSQL'],
-    year: '2026',
-  },
-  {
-    name: 'Project Boilerplate',
-    tagline: 'Replace with your next backend or full-stack project',
-    description:
-      'Add a short summary of the problem solved, architecture highlights, and measurable impact (e.g., throughput, latency improvements, or deployment simplicity).',
-    stack: ['Go', 'PostgreSQL', 'Docker'],
-    year: '2025',
-  },
-];
-
-export interface ExperienceItem {
-  role: string;
-  company: string;
-  period: string;
-  location: string;
-  summary: string;
-  highlights: string[];
-}
-
-export const EXPERIENCE: ExperienceItem[] = [
-  {
-    role: 'Backend / Full-Stack Developer (Boilerplate)',
-    company: 'Company Name',
-    period: '2024 — Present',
-    location: 'Remote',
-    summary:
-      'Replace this boilerplate entry with your real work experience, freelance engagements, or team projects.',
+    name: 'Skematic',
+    tagline: 'Collaborative whiteboard & diagramming application',
+    stack: ['Go', 'React', 'TypeScript', 'PostgreSQL', 'Yjs CRDT', 'WebSockets', 'Docker'],
     highlights: [
-      'Designed and maintained Go microservices and PostgreSQL schemas powering core product workflows.',
-      'Improved API response times and reliability through query indexing, connection pooling, and structured observability.',
-      'Built internal dashboards and customer-facing features in React and TypeScript.',
+      'Built a real-time multi-user diagramming platform utilizing Yjs CRDT and WebSockets.',
+      'Implemented secure authentication using Google and GitHub OAuth2.',
+      'Containerized and deployed the application for production use.',
     ],
   },
   {
-    role: 'Junior Software Engineer (Boilerplate)',
-    company: 'Previous Company / Freelance',
-    period: '2023 — 2024',
-    location: 'Ukraine / Remote',
-    summary:
-      'Add details about earlier backend or full-stack work, internships, or key technical milestones.',
+    name: 'Svitliachok',
+    tagline: 'Safe pedestrian route finder',
+    stack: ['Go', 'React Native', 'PostgreSQL', 'pgRouting'],
     highlights: [
-      'Implemented RESTful APIs, authentication flows, and third-party webhook integrations.',
-      'Containerized services with Docker Compose and automated testing in CI pipelines.',
+      'Designed and implemented a custom spatial routing backend using PostgreSQL and pgRouting to calculate optimal pedestrian routes.',
+      'Developed database schemas optimized for geospatial queries and built a cross-platform mobile client in React Native.',
     ],
+  },
+  {
+    name: 'Self-Hosted Production Infrastructure',
+    tagline: 'Multi-app Linux VPS deployment with monitoring & CI/CD',
+    stack: ['Linux', 'Docker', 'Nginx', 'GitHub Actions', 'Prometheus', 'Grafana', 'PostgreSQL'],
+    highlights: [
+      'Provisioned and configured a Linux VPS on Hetzner to host multiple full-stack web applications.',
+      'Containerized backend (Go), frontend (React), and PostgreSQL services using Docker and configured Nginx as a reverse proxy.',
+      'Built automated CI/CD deployment pipelines using GitHub Actions.',
+      'Configured automated PostgreSQL database backups and set up backend metrics monitoring using Prometheus and Grafana.',
+    ],
+    showOnHome: false,
   },
 ];
 
 export interface EducationItem {
-  degree: string;
   institution: string;
-  period: string;
-  notes?: string;
+  faculty: string;
 }
 
 export const EDUCATION: EducationItem[] = [
   {
-    degree: 'B.Sc. in Computer Science / Software Engineering (Boilerplate)',
-    institution: 'Your University Name',
-    period: '2021 — 2025',
-    notes: 'Replace with your actual degree, university, and relevant coursework or honors.',
+    institution: 'Kyiv Polytechnic Institute (KPI)',
+    faculty: 'Faculty of Informatics and Computer Science (FICE)',
   },
 ];
