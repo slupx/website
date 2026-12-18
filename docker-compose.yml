@@ -5,16 +5,11 @@ services:
       context: .
       args:
         PUBLIC_POSTHOG_KEY: ${PUBLIC_POSTHOG_KEY:-}
-        PUBLIC_POSTHOG_HOST: ${PUBLIC_POSTHOG_HOST:-https://eu.i.posthog.com}
+        PUBLIC_POSTHOG_HOST: ${PUBLIC_POSTHOG_HOST:-https://slupx.dev/ingest}
     restart: unless-stopped
-    ports:
-      # Bound to localhost only; point Nginx Proxy Manager to this port,
-      # OR attach to your shared NPM Docker network below and remove ports.
-      - "127.0.0.1:8080:80"
-    # networks:
-    #   - npm_network
+    networks:
+      - proxy
 
-# Uncomment if you connect containers to Nginx Proxy Manager over a shared Docker network:
-# networks:
-#   npm_network:
-#     external: true
+networks:
+  proxy:
+    external: true
