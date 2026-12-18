@@ -1,5 +1,5 @@
 ---
-title: "Building a Webhook Broker with Go and Postgres, or: How I Learned to Code with LLMs"
+title: "Building a Webhook Broker in Go & Postgres: Queues, Partitioning, and a 20x RAM Spike"
 description: "Lessons from building hux — a self-hosted webhook broker in Go and PostgreSQL using LISTEN/NOTIFY, SKIP LOCKED, daily range partitions, and an LLM-assisted workflow."
 pubDate: 2026-12-18
 tags: ["Go", "PostgreSQL", "Backend", "Architecture", "LLMs"]
