@@ -1,0 +1,35 @@
+---
+import { Moon, Sun } from 'lucide-astro';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Toggle color theme"
+  title="Toggle light and dark theme"
+  class="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] cursor-pointer"
+>
+  <Sun class="hidden h-[18px] w-[18px] dark:block" aria-hidden="true" />
+  <Moon class="block h-[18px] w-[18px] dark:hidden" aria-hidden="true" />
+</button>
+
+<script>
+  const toggleTheme = () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const bindThemeToggle = () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', toggleTheme);
+    });
+  };
+
+  document.addEventListener('astro:page-load', bindThemeToggle);
+</script>

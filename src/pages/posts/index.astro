@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/profile';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+---
+
+<BaseLayout
+  title="Posts"
+  description={`Technical posts and thoughts by ${SITE.name} on Go, PostgreSQL, backend architecture, and software engineering.`}
+>
+  <h1 class="mb-6 text-2xl font-bold tracking-tight text-[var(--text-primary)]">Posts</h1>
+
+  <ul class="divide-y divide-[var(--border-color)] border-t border-b border-[var(--border-color)]">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={`/posts/${post.id}`} class="group block py-3.5 transition-colors">
+            <div class="flex items-baseline justify-between gap-4 text-sm">
+              <span class="text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+                {post.data.title}
+              </span>
+              <time
+                datetime={post.data.pubDate.toISOString()}
+                class="shrink-0 text-xs text-[var(--text-muted)]"
+              >
+                {formatDate(post.data.pubDate)}
+              </time>
+            </div>
+            {post.data.tags.length > 0 && (
+              <div class="mt-1.5 flex flex-wrap gap-2 font-mono text-[11px] text-[var(--text-muted)]">
+                {post.data.tags.map((tag) => (
+                  <span>#{tag}</span>
+                ))}
+              </div>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

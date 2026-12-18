@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { ArrowUpRight, FileText, Github, Linkedin, Mail, Send } from 'lucide-astro';
+import profilePhoto from '../assets/profile.jpg';
+import waveHandIcon from '../assets/wave-hand.png';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROJECTS, SITE } from '../data/profile';
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const recentPosts = allPosts.slice(0, 5);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+---
+
+<BaseLayout title={SITE.name} description={SITE.shortBio}>
+  <!-- Home Hero: large sharp circular portrait on the left, text on the right -->
+  <section class="flex flex-col items-start gap-6 pb-14 sm:flex-row sm:items-center sm:gap-8">
+    <Image
+      src={profilePhoto}
+      alt={SITE.name}
+      width={480}
+      height={480}
+      quality={95}
+      class="h-32 w-32 shrink-0 rounded-full object-cover ring-1 ring-[var(--border-color)] sm:h-40 sm:w-40"
+      loading="eager"
+    />
+
+    <div class="min-w-0 flex-1">
+      <h1 class="group text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        <span class="block text-base font-medium text-[var(--text-secondary)] sm:text-lg">
+          Hi there!
+          <Image
+            src={waveHandIcon}
+            alt="waving hand"
+            width={40}
+            height={40}
+            quality={95}
+            class="wave-hand ml-1 inline-block h-4 w-4 align-[-0.12em] sm:h-[18px] sm:w-[18px]"
+            loading="eager"
+          />
+        </span>
+        <span class="mt-0.5 block">I'm {SITE.name}</span>
+      </h1>
+
+      <p class="mt-1 text-sm font-medium text-[var(--accent)]">
+        {SITE.role}
+      </p>
+
+      <p class="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+        {SITE.shortBio}
+      </p>
+
+      <div class="mt-4 flex flex-wrap items-center gap-4 text-xs text-[var(--text-muted)]">
+        <a
+          href={`mailto:${SITE.email}`}
+          aria-label="Email"
+          title={SITE.email}
+          class="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]"
+        >
+          <Mail class="h-4 w-4" aria-hidden="true" />
+          <span>Email</span>
+        </a>
+        <a
+          href={SITE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          class="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]"
+        >
+          <Github class="h-4 w-4" aria-hidden="true" />
+          <span>GitHub</span>
+        </a>
+        <a
+          href={SITE.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]"
+        >
+          <Linkedin class="h-4 w-4" aria-hidden="true" />
+          <span>LinkedIn</span>
+        </a>
+        <a
+          href={SITE.telegramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Telegram"
+          class="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]"
+        >
+          <Send class="h-4 w-4" aria-hidden="true" />
+          <span>Telegram</span>
+        </a>
+        <a
+          href="/Makarii_Slupskyi_CV.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]"
+        >
+          <FileText class="h-4 w-4" aria-hidden="true" />
+          <span>CV (PDF)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Posts -->
+  <section>
+    <h2 class="mb-3 text-base font-semibold text-[var(--text-primary)]">Recent Posts</h2>
+
+    <ul class="divide-y divide-[var(--border-color)] border-t border-b border-[var(--border-color)]">
+      {
+        recentPosts.map((post) => (
+          <li>
+            <a
+              href={`/posts/${post.id}`}
+              class="group flex items-baseline justify-between gap-4 py-3 text-sm transition-colors"
+            >
+              <span class="text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+                {post.data.title}
+              </span>
+              <time
+                datetime={post.data.pubDate.toISOString()}
+                class="shrink-0 text-xs text-[var(--text-muted)]"
+              >
+                {formatDate(post.data.pubDate)}
+              </time>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-4">
+      <a
+        href="/posts"
+        class="text-sm text-[var(--text-secondary)] underline underline-offset-4 transition-colors hover:text-[var(--accent)]"
+      >
+        See all posts
+      </a>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="mt-14">
+    <h2 class="mb-3 text-base font-semibold text-[var(--text-primary)]">Projects</h2>
+
+    <ul class="divide-y divide-[var(--border-color)] border-t border-b border-[var(--border-color)]">
+      {
+        PROJECTS.map((project) => (
+          <li class="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-baseline sm:gap-4">
+            <div class="min-w-0">
+              <span class="text-sm font-medium text-[var(--text-primary)]">{project.name}</span>
+              <span class="mx-2 text-[var(--text-muted)]">&mdash;</span>
+              <span class="text-sm text-[var(--text-secondary)]">{project.tagline}</span>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-3 text-xs text-[var(--text-muted)]">
+              {project.blogSlug && (
+                <a
+                  href={`/posts/${project.blogSlug}`}
+                  class="transition-colors hover:text-[var(--accent)]"
+                >
+                  Write-up
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-0.5 transition-colors hover:text-[var(--accent)]"
+                >
+                  GitHub
+                  <ArrowUpRight class="h-3 w-3" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

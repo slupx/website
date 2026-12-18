@@ -1,0 +1,109 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { SITE } from '../data/profile';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  article?: {
+    publishedTime: string;
+    modifiedTime?: string;
+    tags?: string[];
+  };
+}
+
+const {
+  title,
+  description = SITE.shortBio,
+  image = '/favicon.svg',
+  article,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? SITE.siteUrl);
+const socialImageURL = new URL(image, Astro.site ?? SITE.siteUrl);
+const fullTitle = title === SITE.name ? `${SITE.name} — ${SITE.role}` : `${title} | ${SITE.name}`;
+
+const jsonLd = article
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      datePublished: article.publishedTime,
+      ...(article.modifiedTime ? { dateModified: article.modifiedTime } : {}),
+      author: {
+        '@type': 'Person',
+        name: SITE.name,
+        url: SITE.siteUrl,
+      },
+      mainEntityOfPage: canonicalURL.toString(),
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: SITE.name,
+      jobTitle: SITE.role,
+      url: SITE.siteUrl,
+      sameAs: [SITE.githubUrl, SITE.linkedinUrl, SITE.telegramUrl],
+    };
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="canonical" href={canonicalURL} />
+<link rel="alternate" type="application/rss+xml" title={`${SITE.name} Blog RSS`} href="/rss.xml" />
+
+<!-- Primary Meta Tags -->
+<title>{fullTitle}</title>
+<meta name="title" content={fullTitle} />
+<meta name="description" content={description} />
+<meta name="author" content={SITE.name} />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={socialImageURL} />
+{article && <meta property="article:published_time" content={article.publishedTime} />}
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImageURL} />
+
+<!-- Client-side View Transitions for instant navigation -->
+<ClientRouter />
+
+<!-- Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<!-- Zero-flash Light/Dark Theme Initialization (initial load + before ClientRouter swap) -->
+<script is:inline>
+  (() => {
+    const applyTheme = (doc = document) => {
+      try {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = stored === 'dark' || (!stored && prefersDark);
+        doc.documentElement.classList.toggle('dark', isDark);
+      } catch {
+        // Ignore storage access errors in restricted browsing modes
+      }
+    };
+
+    applyTheme();
+
+    if (!window.__themeSwapBound) {
+      window.__themeSwapBound = true;
+      document.addEventListener('astro:before-swap', (event) => {
+        applyTheme(event.newDocument);
+      });
+    }
+  })();
+</script>

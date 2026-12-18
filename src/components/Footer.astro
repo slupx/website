@@ -1,0 +1,39 @@
+---
+import { Github, Linkedin, Mail, Rss, Send } from 'lucide-astro';
+import { SITE } from '../data/profile';
+
+const year = new Date().getFullYear();
+
+const socials = [
+  { href: SITE.githubUrl, label: 'GitHub', icon: Github, external: true },
+  { href: SITE.linkedinUrl, label: 'LinkedIn', icon: Linkedin, external: true },
+  { href: SITE.telegramUrl, label: 'Telegram', icon: Send, external: true },
+  { href: `mailto:${SITE.email}`, label: 'Email', icon: Mail, external: false },
+  { href: '/rss.xml', label: 'RSS', icon: Rss, external: false },
+];
+---
+
+<footer class="mt-20">
+  <div
+    class="flex justify-between items-center gap-4 mx-auto px-5 border-[var(--border-color)]/70 border-t max-w-2xl h-14 text-[var(--text-muted)] text-xs"
+  >
+    <p>&copy; {year} {SITE.name}</p>
+
+    <div class="flex items-center gap-4">
+      {
+        socials.map(({ href, label, icon: Icon, external }) => (
+          <a
+            href={href}
+            aria-label={label}
+            title={label}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+            class="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+          >
+            <Icon class="w-4 h-4" aria-hidden="true" />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</footer>

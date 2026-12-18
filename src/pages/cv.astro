@@ -1,0 +1,195 @@
+---
+import { Check, Download, Github, Link, Linkedin, Mail, Phone, Send } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { EDUCATION, EXPERIENCE, SITE, SKILLS } from '../data/profile';
+---
+
+<BaseLayout title="CV" description={`Curriculum Vitae of ${SITE.name} — ${SITE.role}`}>
+  <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-color)] pb-6">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[var(--text-primary)]">{SITE.name}</h1>
+      <p class="mt-1 text-sm text-[var(--text-secondary)]">{SITE.role}</p>
+
+      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--text-muted)]">
+        <a href={`mailto:${SITE.email}`} class="inline-flex items-center gap-1.5 hover:text-[var(--accent)]">
+          <Mail class="h-3.5 w-3.5" aria-hidden="true" />
+          {SITE.email}
+        </a>
+        <a
+          href={`tel:${SITE.phone.replace(/\s+/g, '')}`}
+          class="inline-flex items-center gap-1.5 hover:text-[var(--accent)]"
+        >
+          <Phone class="h-3.5 w-3.5" aria-hidden="true" />
+          {SITE.phone}
+        </a>
+        <a
+          href={SITE.telegramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 hover:text-[var(--accent)]"
+        >
+          <Send class="h-3.5 w-3.5" aria-hidden="true" />
+          {SITE.telegramHandle}
+        </a>
+        <a
+          href={SITE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 hover:text-[var(--accent)]"
+        >
+          <Github class="h-3.5 w-3.5" aria-hidden="true" />
+          github.com/{SITE.githubHandle}
+        </a>
+        <a
+          href={SITE.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 hover:text-[var(--accent)]"
+        >
+          <Linkedin class="h-3.5 w-3.5" aria-hidden="true" />
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        id="copy-cv-link-btn"
+        class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-color)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+      >
+        <Link id="copy-cv-icon" class="h-3.5 w-3.5" aria-hidden="true" />
+        <Check id="copy-cv-check" class="hidden h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+        <span id="copy-cv-label">Copy PDF link</span>
+      </button>
+
+      <a
+        href="/Makarii_Slupskyi_CV.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-color)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        <Download class="h-3.5 w-3.5" aria-hidden="true" />
+        Download PDF
+      </a>
+    </div>
+  </div>
+
+  <!-- Experience -->
+  <section class="mt-8 border-b border-[var(--border-color)] pb-8">
+    <h2 class="mb-5 text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+      Experience
+    </h2>
+
+    <div class="space-y-7">
+      {
+        EXPERIENCE.map((item) => (
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[var(--text-primary)]">{item.role}</h3>
+              <span class="font-mono text-xs text-[var(--text-muted)]">{item.period}</span>
+            </div>
+            <p class="mt-0.5 text-xs text-[var(--accent)]">
+              {item.company} <span class="text-[var(--text-muted)]">&middot; {item.location}</span>
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{item.summary}</p>
+            <ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-[var(--text-secondary)]">
+              {item.highlights.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="mt-8 border-b border-[var(--border-color)] pb-8">
+    <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+      Skills
+    </h2>
+
+    <dl class="space-y-2.5 text-sm">
+      {
+        SKILLS.map((group) => (
+          <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
+            <dt class="w-40 shrink-0 font-medium text-[var(--text-primary)]">{group.category}</dt>
+            <dd class="text-[var(--text-secondary)]">{group.items.join(', ')}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- Education -->
+  <section class="mt-8 border-b border-[var(--border-color)] pb-8">
+    <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+      Education
+    </h2>
+
+    <div class="space-y-4">
+      {
+        EDUCATION.map((edu) => (
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[var(--text-primary)]">{edu.degree}</h3>
+              <span class="font-mono text-xs text-[var(--text-muted)]">{edu.period}</span>
+            </div>
+            <p class="mt-0.5 text-xs text-[var(--text-secondary)]">{edu.institution}</p>
+            {edu.notes && <p class="mt-1.5 text-xs text-[var(--text-muted)]">{edu.notes}</p>}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Languages -->
+  <section class="mt-8">
+    <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+      Languages
+    </h2>
+
+    <ul class="space-y-1.5 text-sm text-[var(--text-secondary)]">
+      {
+        SITE.languages.map((lang) => (
+          <li>
+            <span class="font-medium text-[var(--text-primary)]">{lang.name}:</span> {lang.level}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<script>
+  const initCopyCvLink = () => {
+    const copyBtn = document.getElementById('copy-cv-link-btn');
+    if (!copyBtn || copyBtn.dataset.bound === 'true') return;
+    copyBtn.dataset.bound = 'true';
+
+    const copyIcon = document.getElementById('copy-cv-icon');
+    const checkIcon = document.getElementById('copy-cv-check');
+    const copyLabel = document.getElementById('copy-cv-label');
+
+    copyBtn.addEventListener('click', async () => {
+      if (!navigator.clipboard) return;
+      const pdfUrl = new URL('/Makarii_Slupskyi_CV.pdf', window.location.origin).toString();
+      try {
+        await navigator.clipboard.writeText(pdfUrl);
+        if (copyLabel) copyLabel.textContent = 'Copied!';
+        copyIcon?.classList.add('hidden');
+        checkIcon?.classList.remove('hidden');
+        setTimeout(() => {
+          if (copyLabel) copyLabel.textContent = 'Copy PDF link';
+          copyIcon?.classList.remove('hidden');
+          checkIcon?.classList.add('hidden');
+        }, 2000);
+      } catch {
+        // Ignore clipboard permission errors
+      }
+    });
+  };
+
+  document.addEventListener('astro:page-load', initCopyCvLink);
+</script>
